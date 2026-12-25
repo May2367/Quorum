@@ -1,6 +1,6 @@
 # Quorum
 
-Quorum is a Raft-based coordination service in Go. The core project is a replicated key-value store with WAL persistence, CAS, sessions, leader redirects, watches, locks/leases, and fencing tokens. The flagship workload is a small settlement ledger that makes the distributed-systems guarantees concrete: workers settle idempotent money-movement jobs through replicated lock and ledger APIs while duplicate retries, stale fencing tokens, and overdrafts are rejected.
+Quorum is a Raft-based coordination service in Go. The core project is a replicated key-value store with WAL persistence, CAS, sessions, leader redirects, watches, locks/leases, and fencing tokens. It also includes a small settlement ledger: workers settle idempotent money-movement jobs through replicated lock and ledger APIs while duplicate retries, stale fencing tokens, and overdrafts are rejected.
 
 The current code includes a replicated KV service, CRC-checked WAL persistence, a replicated lock/ledger workload, seeded Raft safety tests, Porcupine-backed KV history checks, process-based failover/restart measurements, Docker Compose settlement chaos, and Docker `tc netem` validation performed on a Docker-capable VM.
 
