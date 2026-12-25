@@ -5,9 +5,6 @@ development environments do not provide a Docker daemon, so the process scripts
 run three local `quorumd` processes, exercise settlement/failover/restart
 scenarios, and print seeds plus log directories for replay.
 
-Docker workflows are intended for Docker-capable hosts. The Docker netem workflow
-was validated on a separate LoomAI/FABRIC VM, not inside the restricted workspace.
-
 ```sh
 test/chaos/process-settlement-smoke.sh 1
 ```
@@ -36,7 +33,7 @@ Run the Docker Compose leader-kill workflow when Docker is available:
 deploy/scripts/docker-settlement-chaos.sh 1
 ```
 
-Run the Docker Compose `tc netem` workflow from a Docker-capable VM. The restricted LoomAI workspace cannot run Docker directly. Published validation was performed on a separate LoomAI/FABRIC VM for seeds 1-3:
+Run the Docker Compose `tc netem` workflow from a Docker-capable VM.
 
 ```sh
 deploy/scripts/docker-netem-chaos.sh 1
