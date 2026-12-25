@@ -121,7 +121,7 @@ deploy/scripts/docker-settlement-chaos.sh 1
 
 The cluster wiring starts separate peer gRPC listeners, sends Raft `Ready.Messages` through the peer transport, and supports client redirects. The replicated settlement demo has been smoke-tested against three local `quorumd` processes, and `test/chaos/process-settlement-seeds.sh` runs replayable process-based leader-kill smoke seeds for Docker-free environments. The Docker settlement workflow builds a tools image with `quorumctl` and `scheduler-demo`, runs the 20-worker / 500-job settlement workload inside the Compose network, kills `quorum1`, and verifies a post-kill write through the surviving nodes.
 
-The Docker `tc netem` workflow was validated on a separate Docker-capable LoomAI/FABRIC VM because this workspace cannot run Docker directly. It injects 250 ms delay and 15% packet loss on `quorum1`, runs Porcupine-checked KV histories through all three endpoints, clears the qdisc, and verifies a post-heal write. Published validation currently covers seeds 1-3.
+The Docker `tc netem` workflow injects a 250 ms delay and 15% packet loss on `quorum1`, runs Porcupine-checked KV histories through all three endpoints, clears the qdisc, and verifies a post-heal write. Published validation currently covers seeds 1-3.
 
 The AWS Terraform under `deploy/terraform` is scaffold-only and has not been applied or validated against real AWS resources.
 
